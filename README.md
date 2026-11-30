@@ -7,17 +7,7 @@ TSV를 출력하는 비대화형(batch) 모드도 있습니다.
 MongoDB Database Tools에 들어 있는 공식 `mongotop`(컬렉션별 읽기/쓰기 시간 출력)과는 다른 프로그램입니다.
 이름이 겹치지 않게 명령은 `mongodbtop`이고, 같은 서버에 함께 설치해도 공식 도구를 건드리지 않습니다.
 
-```
- mongodbtop  [Q] Query List  │ server 1/1: localhost:27017  │ every 1s  │ 13:59:35
-a97b9adcd89f │ mongod 8.0.3 │ PRIMARY rs0 │ up 3m28s │ conns 25 (active 9, avail 203.5k) │ mem 331.0M
-ops/s 615 │ ins 299 qry 262 upd 51.9 del 0 gm 0 cmd 1.4 │ repl 0 │ net in 191.4K/s out 382.1K/s │ new conns 0/s
-latency r 0.33ms w 4.60ms c 1.09ms │ queue r/w 0/0 active r/w 1/0 │ cache 0.9% dirty 0.6% │ txn open 0 active 0 inactive 0
-docs/s ret 1322 ins 299 upd 53.3 del 0 │ scanned/s keys 0 docs 2.55M │ req/s 615 │ txn/s commit 0 abort 0 │ asserts/s 0
- 3 operations (8 background/idle hidden; i = show) ──────────────────────────────────────────────────────────────
-Opid         Time▼ Op        Namespace                Client                App            Plan           Yld Command
-97281        2m26s query     shop.orders              127.0.0.1:36420       mongosh 2.14.2 COLLSCAN      1461 {"find":"orders","filter":{"$where":…
-251083        0.0s insert    shop.orders              127.0.0.1:40746       mongosh 2.14.2                  0 {"insert":"orders","documents":[…
-```
+![Q 모드: 실행 중인 작업 목록 (오래 걸린 순, 선택한 작업은 k로 kill)](docs/screenshots/queries.svg)
 
 ## 모드
 
@@ -37,6 +27,13 @@ Opid         Time▼ Op        Namespace                Client                Ap
 상단 헤더는 모든 모드에서 공통으로 표시됩니다: 호스트/버전/역할, ops/s (insert·query·update·delete·getmore·command),
 복제 ops, 네트워크, 평균 지연(opLatencies), 글로벌 락 큐, 캐시 사용률/dirty 비율, 트랜잭션, 문서/스캔 처리량, assert 등.
 모든 초당 값은 **서버 시계(`uptimeMillis`) 기준 두 샘플의 차이**로 계산하므로 네트워크 지연에 영향받지 않고, 서버 재시작도 감지합니다.
+
+![S 모드: 갱신마다 한 줄씩 쌓이는 상태 추이](docs/screenshots/status.svg)
+
+![A 모드: 여러 서버를 한 화면에, 응답하지 않는 서버는 DOWN](docs/screenshots/overview.svg)
+
+스크린샷은 `scripts/screenshots.py`로 실제 서버 데이터를 TUI와 같은 화면 버퍼에 그려 SVG로 만든 것입니다
+(`python scripts/screenshots.py rs0=mongodb://localhost:27017 ...`, 먼저 `scripts/loadgen.py`로 부하를 걸어 두면 작업이 보입니다).
 
 ## 키
 
