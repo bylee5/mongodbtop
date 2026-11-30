@@ -65,5 +65,8 @@ install -Dm0644 %{_srcdir}/LICENSE %{buildroot}%{_licensedir}/%{name}/LICENSE
 %license %{_licensedir}/%{name}/LICENSE
 
 %changelog
+* Mon Nov 30 2026 bylee5 - 0.1.1-1
+- README screenshots; no functional changes
+
 * Thu Nov 26 2026 bylee5 - 0.1.0-1
 - First RPM package

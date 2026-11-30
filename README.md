@@ -187,15 +187,15 @@ Python이나 pip 없이 설치할 수 있는 패키지입니다. pymongo 등 의
 
 ```sh
 # Amazon Linux 2023 (x86_64). 시스템 python3(3.9)을 사용
-sudo dnf install ./mongodbtop-0.1.0-1.amzn2023.x86_64.rpm
+sudo dnf install ./mongodbtop-0.1.1-1.amzn2023.x86_64.rpm
 mongodbtop --version
 sudo dnf remove mongodbtop
 ```
 
 - `/usr/bin/mongodbtop`, 라이브러리는 `/usr/lib64/mongodbtop`, 설정 예시는 `/usr/share/doc/mongodbtop/mongodbtop.ini.example`.
-- Windows: `mongodbtop-0.1.0-x64.msi`를 실행하면 `C:\Program Files\mongodbtop`에 설치되고 시스템 PATH에 추가됩니다
+- Windows: `mongodbtop-0.1.1-x64.msi`를 실행하면 `C:\Program Files\mongodbtop`에 설치되고 시스템 PATH에 추가됩니다
   (새 터미널에서 `mongodbtop`). Python 런타임이 포함되어 있어 Python이 없어도 됩니다.
-  조용히 설치: `msiexec /i mongodbtop-0.1.0-x64.msi /qn`, 제거는 "앱 및 기능" 또는 `msiexec /x ...`.
+  조용히 설치: `msiexec /i mongodbtop-0.1.1-x64.msi /qn`, 제거는 "앱 및 기능" 또는 `msiexec /x ...`.
   코드 서명이 없어 처음 실행할 때 SmartScreen 경고가 나올 수 있습니다.
 
 설치 파일 만들기 (결과는 `dist/`):
